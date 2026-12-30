@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>راديو نانسي</title>
+<meta name="claude:search" content="صفحة هدية بالعربي على شكل راديو، فيها محطة بتفتح كل يوم حتى يوم عيد الميلاد. كل محطة فيها رسالة قصيرة ومكان لأغنية. A daily-unlock birthday countdown radio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#dfe9e6;--ink:#17343a;--card:#f6faf8;--accent:#a8325a;--line:#8fb0aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#102327;--ink:#e3efeb;--card:#183238;--accent:#ff9bb8;--line:#3f646a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#102327;--ink:#e3efeb;--card:#183238;--accent:#ff9bb8;--line:#3f646a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1.05rem/1.9 "Readex Pro",Tahoma,sans-serif}
+main{max-width:30rem;margin:auto;padding:2rem 1.2rem}
+h1{font:700 3rem/1.4 "Aref Ruqaa",serif;margin:0}
+#dial{display:flex;direction:ltr;gap:.3rem;align-items:flex-end;height:3.5rem;margin:1rem 0;border-bottom:2px solid var(--ink)}
+#dial button{flex:1;height:40%;border:0;padding:0;background:var(--line);cursor:pointer}
+#dial button:disabled{opacity:.35;cursor:default}
+#dial button[aria-pressed="true"]{height:100%;background:var(--accent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+article{background:var(--card);padding:1.4rem;border-radius:1.5rem 1.5rem .3rem .3rem;min-height:14rem}
+h2{font:700 1.7rem/1.5 "Aref Ruqaa",serif;margin:0 0 .5rem;color:var(--accent)}
+a{display:inline-block;margin-top:1rem;color:var(--card);background:var(--accent);padding:.4rem 1.1rem;border-radius:2rem;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>راديو نانسي</h1>
+<p>كل يوم محطة جديدة لحد يوم 10. افتحيها وقت ما تحبي.</p>
+<div id="dial"></div>
+<article aria-live="polite"><h2 id="t"></h2><p id="m"></p><a id="s" target="_blank" rel="noopener">اسمعي الأغنية</a></article>
+</main>
+<script>
+// [التاريخ، العنوان، الرسالة، لينك الأغنية]
+const S=[
+["2026-12-30","الافتتاح","من النهارده لحد يومك، هتلاقي هنا كل يوم حاجة صغيرة معمولة ليكي.","https://open.spotify.com/track/2TKRLhUZxSQgIuDVrtfx9a"],
+["2026-12-31","آخر يوم في السنة","قبل ما السنة تخلص، أتمنى تكون ليلتك هادية وحلوة.","https://open.spotify.com/track/4dA3zbfcKlIgZgM5zrAgvo"],
+["2027-01-01","سنة جديدة","أتمنالك سنة هادية على قلبك، وكريمة معاكي.","https://open.spotify.com/track/2UaswhFiFjhWfIBpiVSfEt"],
+["2027-01-02","أول الصبح","أغنية تبدئي بيها يومك على مهلك.","https://open.spotify.com/track/7yhefLtVyxQPUltTyt74o8"],
+["2027-01-03","إنتي","فيكي حاجات حلوة مش محتاجة مناسبة علشان تتقال.","https://open.spotify.com/track/7bHp6LhAGExiF15hU8vuWY"],
+["2027-01-04","شاطرة","يمكن مش واخدة بالك، بس إنتي أشطر بكتير مما بتقولي على نفسك.","https://open.spotify.com/track/1kiMxcAT57ZEzdth98RR5T"],
+["2027-01-05","لليوم التقيل","لو يومك مش أحسن حاجة، خدي دقيقة لنفسك واسمعي دي.","https://open.spotify.com/track/2yxWfaxD7N4PQoQ97krBoQ"],
+["2027-01-06","فزورة","حاجة كل ما تاخدي منها تكبر. إيه هي؟ (الإجابة في محطة بكرة)","https://open.spotify.com/track/1Yhx8jm6cMq96a8NejcriF"],
+["2027-01-07","أحلامك","الإجابة: الحفرة. أما أحلامك فنفسي أشوفها بتكبر وبتتحقق.","https://open.spotify.com/track/6VxEA0faLW1g9rE8Zz9Rfd"],
+["2027-01-08","بهدوء","مش ناسي اللي حصل. بشتغل على نفسي، ومكمل.","https://open.spotify.com/track/31gyXhkjaqNtd0qC3sez0S"],
+["2027-01-09","بكرة","بكرة يومك. نامي مرتاحة.","https://open.spotify.com/track/5FKD4Tcnr99pqL1PxV3ei3"],
+["2027-01-10","كل سنة وإنتي طيبة","عيد ميلاد سعيد يا نانسي. كل المحطات بقت ليكي.","https://open.spotify.com/track/1C8wbkrKERsUi9suyXOOBw"]];
+const $=id=>document.getElementById(id);
+const n=new Date(),today=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const open=S.map(x=>location.hash==="#preview"||x[0]<=today);
+function show(i){
+  const [,t,m,s]=S[i];$("t").textContent=t;$("m").textContent=m;
+  $("s").hidden=!s;if(s)$("s").href=s;
+  [...$("dial").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+}
+S.forEach((x,i)=>{
+  const b=document.createElement("button");b.disabled=!open[i];
+  b.setAttribute("aria-label","محطة "+x[1].replace(x[1],i+1));b.onclick=()=>show(i);$("dial").append(b);
+});
+const last=open.lastIndexOf(true);
+if(last<0){$("t").textContent="لسه شوية";$("m").textContent="أول محطة بتفتح يوم 30 ديسمبر.";$("s").hidden=true}else show(last);
+</script>
+</body>
+</html>
